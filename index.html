@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HEIJCO – Cài giao diện</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, "Segoe UI", sans-serif; background: #f2f4f8; color: #1f2937; }
+  main { max-width: 620px; margin: 0 auto; padding: 20px 14px 40px; }
+  h1 { margin: 0 0 4px; font-size: 24px; color: #163f86; }
+  h2 { margin: 28px 0 10px; font-size: 17px; }
+  p { margin: 6px 0; }
+  .muted { color: #6b7280; font-size: 14px; }
+  .card { margin-bottom: 12px; padding: 16px; background: #fff; border-radius: 16px; box-shadow: 0 2px 10px rgba(15,23,42,.07); }
+  .card h3 { margin: 0; font-size: 17px; }
+  .tag { display: inline-block; margin: 8px 6px 0 0; padding: 2px 10px; border-radius: 999px; background: #eef2fb; color: #1b4a9c; font-size: 13px; }
+  .install { display: block; margin-top: 12px; padding: 13px; border-radius: 12px; background: #1b4a9c; color: #fff; text-align: center; text-decoration: none; font-weight: 600; }
+  ol, ul { margin: 6px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  a { color: #1b4a9c; }
+</style>
+</head>
+<body>
+<main>
+  <h1>HEIJCO – Cài giao diện</h1>
+  <p class="muted">Bấm nút để cài hoặc cập nhật. Không cần copy dán.</p>
+
+  <h2>Lần đầu: cài Tampermonkey (chỉ làm một lần)</h2>
+  <div class="card">
+    <p><b>Máy tính</b> (Chrome hoặc Edge)</p>
+    <ol>
+      <li>Cài Tampermonkey: <a href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo" target="_blank" rel="noopener">cho Chrome</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjmpaadaobahmlepeloendndfphd" target="_blank" rel="noopener">cho Edge</a></li>
+      <li>Bấm chuột phải biểu tượng Tampermonkey → <b>Quản lý tiện ích</b> → bật <b>Cho phép tập lệnh người dùng</b> (Allow User Scripts).</li>
+    </ol>
+    <p><b>Điện thoại Android</b> (dùng Firefox)</p>
+    <ol>
+      <li><a href="https://addons.mozilla.org/firefox/addon/tampermonkey/" target="_blank" rel="noopener">Thêm Tampermonkey cho Firefox</a></li>
+    </ol>
+  </div>
+
+  <h2>Cài hoặc cập nhật</h2>
+
+  <div class="card">
+    <h3>Giao diện ERP SAO</h3>
+    <p class="muted">Cho trang heijco.sse.net.vn: menu, bảng, biểu mẫu, lọc báo cáo, in.</p>
+    <span class="tag">Máy tính</span><span class="tag" data-version="sao-complete.user.js"></span>
+    <a class="install" href="sao-complete.user.js">Cài / Cập nhật</a>
+  </div>
+
+  <div class="card">
+    <h3>Web kho: giao diện và quét QR</h3>
+    <p class="muted">Cho trang heijco-kho: bảng thành thẻ, quét mã nhạy và nhanh hơn.</p>
+    <span class="tag">Điện thoại</span><span class="tag" data-version="heijco-kho-mobile.user.js"></span>
+    <a class="install" href="heijco-kho-mobile.user.js">Cài / Cập nhật</a>
+  </div>
+
+  <div class="card">
+    <h3>Web kho: quét xong hỏi số lượng</h3>
+    <p class="muted">Quét mã thì hiện ô nhập số lượng và cảnh báo trùng; bấm Lưu mới ghi.</p>
+    <span class="tag">Điện thoại</span><span class="tag" data-version="heijco-kho-scan-popup.user.js"></span>
+    <a class="install" href="heijco-kho-scan-popup.user.js">Cài / Cập nhật</a>
+  </div>
+
+  <h2>Sau khi bấm nút</h2>
+  <div class="card">
+    <ul>
+      <li>Tampermonkey mở ra → bấm <b>Cài đặt</b> hoặc <b>Cập nhật</b> → tải lại trang web đang dùng.</li>
+      <li>Nút ghi <b>Cài lại</b>: máy đã có bản này. Nếu trước đây dán tay hoặc cài từ địa chỉ khác, vẫn bấm <b>Cài lại</b> một lần để từ nay tự cập nhật.</li>
+      <li>Chỉ thấy một trang toàn chữ mã: chưa cài Tampermonkey, làm lại phần "Lần đầu".</li>
+      <li>Đã dán tay bản cũ (SAO Tổng, SAO UX Demo, bản xem trước): <b>tắt hoặc xoá</b> trong Tampermonkey để khỏi chạy chồng nhau.</li>
+      <li>Cài từ trang này rồi, Tampermonkey sẽ tự kiểm tra bản mới định kỳ.</li>
+    </ul>
+  </div>
+</main>
+<script>
+  // Lấy số phiên bản ngay từ đầu file script, khỏi phải sửa trang mỗi lần ra bản mới.
+  document.querySelectorAll('[data-version]').forEach(async (tag) => {
+    try {
+      const text = await (await fetch(tag.dataset.version, { cache: 'no-store' })).text();
+      tag.textContent = 'Bản ' + /@version\s+(\S+)/.exec(text)[1];
+    } catch {
+      tag.remove();
+    }
+  });
+</script>
+</body>
+</html>
